@@ -5,8 +5,8 @@
   "fee_rows": 344,
   "expense_total_try_provisional": 265886.94,
   "fee_total_try": 500.47,
-  "uncertain_category_total_try": 141689.35,
-  "uncertain_category_share_pct": 53.29,
+  "uncertain_category_total_try": 85831.94,
+  "uncertain_category_share_pct": 32.28,
   "number_days": 131,
   "active_days": 118,
   "weekday_days": 93,
@@ -28,26 +28,30 @@
     "2026-06": 88764.59
   },
   "category_totals_try": {
-    "Other card purchases": 131290.44,
-    "Transport": 47379.2,
-    "Groceries": 34680.67,
-    "Restaurants & cafés": 30929.05,
-    "Other / unclear outflow": 10398.91,
-    "Subscriptions & digital": 3527.12,
+    "Other card purchases": 85692.88,
+    "Transport": 59397.72,
+    "Restaurants & cafés": 55599.01,
+    "Groceries": 40573.95,
+    "Travel booking - unspecified": 9764.59,
+    "Subscriptions & digital": 4198.18,
     "Accommodation": 2710.86,
+    "Entertainment & wagering": 2540,
     "Shopping & services": 1899.71,
     "Entertainment": 1411.9,
     "Education": 930.76,
-    "Health & pharmacy": 728.32
+    "Health & pharmacy": 728.32,
+    "Culture & activities": 200,
+    "Other / unclear outflow": 139.06,
+    "Government fees": 100
   },
   "shared_meal_scenario": {
     "source": "OWN Akbank transactions only",
     "threshold_try_exclusive": 1000,
-    "own_restaurant_payments_eligible_count": 3,
-    "eligible_gross_try": 8139.29,
-    "own_allocated_food_cost_try": 4069.64,
-    "friend_portion_reclassified_try": 4069.65,
-    "assumption": "50% of own restaurant purchases exceeding TRY 1,000 only; unverified",
+    "own_restaurant_payments_eligible_count": 9,
+    "eligible_gross_try": 19911.83,
+    "own_allocated_food_cost_try": 9955.89,
+    "friend_portion_reclassified_try": 9955.94,
+    "assumption": "50% of restaurant purchases exceeding TRY 1,000 treated as friend consumption/possible informal settlement; unverified, not cash repayment",
     "recorded_outflow_unchanged": true,
     "accommodation_added_to_academic_dataset": false
   },
@@ -60,11 +64,18 @@
       2000
     ],
     "proxy_friend_portion_by_threshold_try": {
-      "0": 15464.65,
-      "500": 12817.14,
-      "1000": 4069.65,
-      "1500": 3562.15,
-      "2000": 3562.15
+      "0": 26852.21,
+      "500": 22811.38,
+      "1000": 9955.94,
+      "1500": 7544.21,
+      "2000": 6578.42
     }
+  },
+  "merchant_rule_reclassification": {
+    "count": 70,
+    "source": "owner Akbank merchant descriptions (processed privately)",
+    "verified": "merchant-based inference, not owner-confirmed",
+    "previous_uncertain_share_pct": 53.29,
+    "remaining_uncertain_share_pct": 32.28
   }
 }
