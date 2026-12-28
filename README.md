@@ -12,7 +12,7 @@ How did my recorded spending change during an Erasmus exchange semester in Polan
 - Provisional Akbank-recorded expenses total **TRY 265,886.94**, excluding **TRY 500.47** in separately identified bank fees/FX taxes.
 - Mean recorded daily spending was **TRY 2,297.23** on weekdays vs **TRY 1,374.87** on weekends (zero-spend days included).
 - The two-sided permutation test found **p = 0.4134**. At the conventional 0.05 threshold, this does **not** provide evidence of a weekday/weekend difference. The bootstrap 95% interval for (weekend − weekday) was **TRY -2,439.82 to 172.46**.
-- After a second pass using 70 merchant-name rules (inferences, not transaction-by-transaction confirmations), the ambiguous share fell from **53.29% to 32.28%**. The largest remaining unverified transaction is approximately TRY 55,401 (about 20.8% of the provisional total), so category attribution still has material uncertainty. Category-specific results are therefore exploratory rather than definitive.
+- After a second pass using 70 merchant-name rules (inferences, not transaction-by-transaction confirmations), the ambiguous share fell from **53.29% to 32.28%**. Some large purchases remain unverified, so category attribution still has material uncertainty. Category-specific results are therefore exploratory rather than definitive.
 
 ## Shared-payment attribution: user-specified sensitivity analysis
 
