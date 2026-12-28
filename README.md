@@ -6,6 +6,8 @@ How did my recorded spending change during an Erasmus exchange semester in Polan
 
 **Study window:** 18 February–28 June 2026 (academic Erasmus dates). The original export covers 15 February–15 July 2026, but the core analysis restricts the period to the academic window.
 
+**[Read the full final project report](PROJECT_REPORT.md)** — research questions, data and methods, hypotheses, exploratory statistical tests, outlier robustness, visual findings, shared-meal sensitivity, limitations and conclusion.
+
 ## Key findings
 
 - **388** provisional expense transactions were included out of **835** academic-window records. **344** separate FX/bank-fee entries were excluded from the core purchase amount.
