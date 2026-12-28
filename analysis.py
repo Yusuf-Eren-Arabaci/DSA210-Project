@@ -94,7 +94,7 @@ def main():
     }
     plt.figure(figsize=(9,4)); plt.bar(list(monthly),list(monthly.values()))
     plt.title("Nominal recorded spending by month"); plt.ylabel("TRY");save("01_monthly_spending.svg")
-    plt.figure(figsize=(7,4));plt.boxplot([wd,we],tick_labels=["Weekdays","Weekends"])
+    plt.figure(figsize=(7,4));plt.boxplot([wd,we]);plt.xticks([1,2],["Weekdays","Weekends"])
     plt.title("Daily spending incl. zero-spend days");plt.ylabel("TRY");save("02_weekday_weekend_boxplot.svg")
     ks=sorted(cats,key=lambda k:cats[k]);plt.figure(figsize=(10,6));plt.barh(ks,[cats[k] for k in ks])
     plt.title("Categories (uncertainty retained)");plt.xlabel("TRY");save("03_category_totals.svg")
