@@ -28,11 +28,11 @@ An accompanying person's accommodation statements were examined privately for co
 
 ![Spending by month](figures/01_monthly_spending.svg)
 
-![Weekday/weekend distributions](figures/02_weekday_weekend_boxplot.svg)
+![Weekday/weekend mean recorded spending](figures/02_weekday_weekend_boxplot.svg)
 
 ![Category totals](figures/03_category_totals.svg)
 
-![Recorded daily spending](figures/04_daily_spending.svg)
+The daily spending time-series plot is generated locally by `analysis.py` using private dates, and is not published to avoid revealing individual spending patterns.
 
 ## Methods and reproducibility
 
@@ -60,3 +60,6 @@ This is **one person's Akbank-recorded payments**, not a complete reconstruction
 ## Privacy
 
 **Never commit `private_data/`, original Excel/PDF statements or row-level data.** The `.gitignore` excludes them. This public repository only contains code, high-level aggregate summaries and charts.
+## Publication notes
+
+The public charts are constructed from aggregate summary statistics only. Detailed time-series charts are generated locally from private data, not uploaded. The static weekday/weekend comparison displays reported group means rather than individual daily values. The public analysis script recreates the full private-data figures when the owner provides the non-public CSV.
