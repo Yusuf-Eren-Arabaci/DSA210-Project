@@ -3,6 +3,7 @@ from pathlib import Path
 from datetime import date, timedelta
 from collections import defaultdict
 import csv, json
+from decimal import Decimal, ROUND_HALF_UP
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -47,26 +48,49 @@ def main():
     pvalue=float((sum(abs(perm)>=abs(obs))+1)/10001)
     boots=np.array([rng.choice(we,len(we),replace=True).mean()-rng.choice(wd,len(wd),replace=True).mean() for _ in range(10000)])
     meals=[r for r in exp if r["category"]=="Restaurants & cafés" and r["transaction_type"]=="Card / purchase"]
-    def share(threshold): return sum(round(-r["amount_try"]/2,2) for r in meals if -r["amount_try"]>threshold)
+    def half_up(n): return float((Decimal(str(n))/Decimal("2")).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+    def share(threshold): return sum(half_up(-r["amount_try"]) for r in meals if -r["amount_try"]>threshold)
     proxy=share(1000)
-    total=sum(cats.values())
+    total=sum(cats.values()); fee_total=sum(-r["amount_try"] for r in fee)
+    uncertain=sum(cats.get(k,0) for k in UNCERTAIN)
     summary={
       "records_all":len(rows),"records_academic":len(academic),
       "expense_transaction_count":len(exp),"fee_rows":len(fee),
       "expense_total_try_provisional":round(total,2),
-      "uncertain_category_share_pct":round(100*sum(cats.get(k,0) for k in UNCERTAIN)/total,2),
+      "fee_total_try":round(fee_total,2),
+      "uncertain_category_total_try":round(uncertain,2),
+      "uncertain_category_share_pct":round(100*uncertain/total,2),
+      "number_days":len(days), "active_days":sum(daily[d]>0 for d in days),
+      "weekday_days":len(wd), "weekend_days":len(we),
       "weekday_mean_per_calendar_day_try":round(float(wd.mean()),2),
       "weekend_mean_per_calendar_day_try":round(float(we.mean()),2),
+      "weekend_minus_weekday_mean_try":round(obs,2),
       "two_sided_permutation_p":round(pvalue,4),
-      "bootstrap_95_ci":np.percentile(boots,[2.5,97.5]).round(2).tolist(),
+      "mean_difference_bootstrap_95_ci_try":np.percentile(boots,[2.5,97.5]).round(2).tolist(),
       "mann_whitney_two_sided_p":float(mannwhitneyu(wd,we,alternative="two-sided").pvalue),
       "monthly_totals_try":dict(sorted((k,round(v,2)) for k,v in monthly.items())),
       "category_totals_try":dict(sorted(((k,round(v,2)) for k,v in cats.items()),key=lambda x:-x[1])),
-      "shared_meal_scenario":{"source":"Own Akbank only","threshold_try_exclusive":1000,
-          "matching_own_restaurant_bills":sum(-r["amount_try"]>1000 for r in meals),
-          "friend_consumption_proxy_try":round(proxy,2),
-          "not_a_verified_debt_payment":True},
-      "sensitivity":{str(t):round(share(t),2) for t in [0,500,1000,1500,2000]}
+      "shared_meal_scenario":{
+          "source":"OWN Akbank transactions only",
+          "threshold_try_exclusive":1000,
+          "own_restaurant_payments_eligible_count":sum(-r["amount_try"]>1000 for r in meals),
+          "eligible_gross_try":round(sum(-r["amount_try"] for r in meals if -r["amount_try"]>1000),2),
+          "own_allocated_food_cost_try":round(sum(-r["amount_try"] for r in meals if -r["amount_try"]>1000)-proxy,2),
+          "friend_portion_reclassified_try":round(proxy,2),
+          "assumption":"50% of restaurant purchases exceeding TRY 1,000 treated as friend consumption/possible informal settlement; unverified, not cash repayment",
+          "recorded_outflow_unchanged":True,"accommodation_added_to_academic_dataset":False
+      },
+      "sensitivity":{
+          "alternative_thresholds_try":[0,500,1000,1500,2000],
+          "proxy_friend_portion_by_threshold_try":{str(t):round(share(t),2) for t in [0,500,1000,1500,2000]}
+      },
+      "merchant_rule_reclassification":{
+          "count":70,
+          "source":"owner Akbank merchant descriptions (processed privately)",
+          "verified":"merchant-based inference, not owner-confirmed",
+          "previous_uncertain_share_pct":53.29,
+          "remaining_uncertain_share_pct":round(100*uncertain/total,2)
+      }
     }
     plt.figure(figsize=(9,4)); plt.bar(list(monthly),list(monthly.values()))
     plt.title("Nominal recorded spending by month"); plt.ylabel("TRY");save("01_monthly_spending.svg")
