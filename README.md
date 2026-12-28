@@ -12,11 +12,11 @@ How did my recorded spending change during an Erasmus exchange semester in Polan
 - Provisional Akbank-recorded expenses total **TRY 265,886.94**, excluding **TRY 500.47** in separately identified bank fees/FX taxes.
 - Mean recorded daily spending was **TRY 2,297.23** on weekdays vs **TRY 1,374.87** on weekends (zero-spend days included).
 - The two-sided permutation test found **p = 0.4134**. At the conventional 0.05 threshold, this does **not** provide evidence of a weekday/weekend difference. The bootstrap 95% interval for (weekend − weekday) was **TRY -2,439.82 to 172.46**.
-- **53.29% of the value** remains in categories whose merchant-level classification has not been verified. Category-specific results are therefore exploratory rather than definitive.
+- After a second pass using 70 merchant-name rules (inferences, not transaction-by-transaction confirmations), the ambiguous share fell from **53.29% to 32.28%**. The largest remaining unverified transaction is approximately TRY 55,401 (about 20.8% of the provisional total), so category attribution still has material uncertainty. Category-specific results are therefore exploratory rather than definitive.
 
 ## Shared-payment attribution: user-specified sensitivity analysis
 
-A documented follow-up rule was added: **only my own Akbank restaurant/café purchases strictly over TRY 1,000** are treated as two-person meals, allocating 50% to my consumption and 50% to a **hypothetical contribution to joint costs**. This is not an observed reimbursement and does not alter cash outflow. The restaurant-only rule does *not* apply to my friend’s payments or unspecified grocery/merchant purchases. The threshold is subjective, so alternative cutoffs (TRY 0, 500, 1,000, 1,500, and 2,000) are shown as a sensitivity analysis.
+A documented follow-up rule was added: **only my own Akbank restaurant/café purchases strictly over TRY 1,000** are treated as two-person meals, allocating 50% to my consumption and 50% to a **hypothetical contribution to joint costs**. This is not an observed reimbursement and does not alter cash outflow. The restaurant-only rule does *not* apply to my friend’s payments or unspecified grocery/merchant purchases. Following improved merchant identification, this scenario contains **9 eligible own-card bills** (TRY 19,911.83 total), assigning **TRY 9,955.94** to the hypothetical companion share. Earlier 3-bill / TRY 4,069.65 results are superseded, not additive. The threshold is subjective, so alternative cutoffs (TRY 0, 500, 1,000, 1,500, and 2,000) are shown as a sensitivity analysis.
 
 An accompanying person's accommodation statements were examined privately for context, but they are **not included in this public course dataset**, because the course requires the student's own data. The student's own dorm payment remains separately categorized if verifiable. A complete bilateral balance sheet is **not identified** from these transaction records; no exact owed/repaid claim is made. Foreign card amounts are not simply added to TRY.
 
@@ -55,7 +55,11 @@ Open [`erasmus_spending_analysis.ipynb`](erasmus_spending_analysis.ipynb) for th
 
 ## Important limitations
 
-This is **one person's Akbank-recorded payments**, not a complete reconstruction of Erasmus spending or a benchmark for other students. TL amounts are card/bank converted at transaction time; currency conversion fluctuations mean they are not directly comparable real PLN costs. February and June are partial months. Categories are automatically generated from descriptions with subsequent broad user confirmation; **53%+ of amount is still unclearly categorized** and some provisional expenses may be misclassified. Private bank records are deliberately absent from the public repository.
+This is **one person's Akbank-recorded payments**, not a complete reconstruction of Erasmus spending or a benchmark for other students. TL amounts are card/bank converted at transaction time; currency conversion fluctuations mean they are not directly comparable real PLN costs. February and June are partial months. Categories are automatically inferred from own bank descriptions with partial user confirmation and a second merchant-rule pass; **32.28% of amount remains unclearly categorized** and some provisional expenses may be misclassified. This dataset is not comprehensive: the missing spending of an accompanying person is deliberately not merged into the course personal dataset. Private bank records are deliberately absent from the public repository.
+
+## Data quality improvements
+
+A second private review used recognisable merchant names from the owner's bank export to infer broad categories for **70 previously uncertain transactions**. This is an explicitly **inferred** categorization (e.g., recognizable restaurants, grocery chains, public transportation, digital subscriptions), not proof of what was purchased; ambiguous merchants remain unclassified. Unknown and mixed-purpose transactions were not forced into a confident label. The study retains uncertainty rather than manufacturing a balanced personal budget.
 
 ## Privacy
 
