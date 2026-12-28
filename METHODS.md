@@ -15,3 +15,10 @@
 - No effect on total money paid; category reattribution only. This is not a verified debt ledger.
 - Threshold sensitivity (0, 500, 1000, 1500, 2000 TRY) demonstrates dependency on subjective cutoff.
 - Friend-owned financial statements and individual transaction details are excluded from the course dataset and public release. No accommodation values from their statements are integrated into `results_summary.json`.
+## Second-pass coding audit (28 Dec 2026)
+
+- Revisited only the **owner's original Akbank descriptions locally**. A conservative list of recognizable merchant/transport/grocery/restaurant patterns reclassified **70** previously ambiguous entries; no names, identifiers, balances, raw descriptions, or transactions from the friend appear in public artifacts.
+- Classification labels based on merchant names are **inferences** and may be wrong (a multi-purpose merchant, restaurant payment for a group, or booking platform may sell multiple products). They are marked as merchant-inferred in the **private** CSV. The uncertainty estimate of 32.28% is not an error bound.
+- Because 6 additional bills now match a broad restaurant classification above TRY 1,000, the subjective half-share scenario increases from 3 to **9 bills**; the new TRY 9,955.94 estimate supersedes the old TRY 4,069.65 version. It is **not** a confirmed settlement.
+- A single unclassified payment of approximately TRY 55,401 remains a major category uncertainty and is intentionally **not** assigned a guessed purpose. The spending total is provisional and not audited.
+- Daily inferential tests are descriptive: day-to-day transactions may be serially correlated and zero-spend days can reflect use of another card. Do not infer causal effects or population differences.
