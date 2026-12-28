@@ -1,0 +1,70 @@
+{
+  "records_all": 945,
+  "records_academic": 835,
+  "expense_transaction_count": 388,
+  "fee_rows": 344,
+  "expense_total_try_provisional": 265886.94,
+  "fee_total_try": 500.47,
+  "uncertain_category_total_try": 141689.35,
+  "uncertain_category_share_pct": 53.29,
+  "number_days": 131,
+  "active_days": 118,
+  "weekday_days": 93,
+  "weekend_days": 38,
+  "weekday_mean_per_calendar_day_try": 2297.23,
+  "weekend_mean_per_calendar_day_try": 1374.87,
+  "weekend_minus_weekday_mean_try": -922.36,
+  "mean_difference_bootstrap_95_ci_try": [
+    -2439.82,
+    172.46
+  ],
+  "two_sided_permutation_p": 0.4134,
+  "mann_whitney_two_sided_p": 0.3624,
+  "monthly_totals_try": {
+    "2026-02": 19006.64,
+    "2026-03": 62133.25,
+    "2026-04": 46255.35,
+    "2026-05": 49727.11,
+    "2026-06": 88764.59
+  },
+  "category_totals_try": {
+    "Other card purchases": 131290.44,
+    "Transport": 47379.2,
+    "Groceries": 34680.67,
+    "Restaurants & cafés": 30929.05,
+    "Other / unclear outflow": 10398.91,
+    "Subscriptions & digital": 3527.12,
+    "Accommodation": 2710.86,
+    "Shopping & services": 1899.71,
+    "Entertainment": 1411.9,
+    "Education": 930.76,
+    "Health & pharmacy": 728.32
+  },
+  "shared_meal_scenario": {
+    "source": "OWN Akbank transactions only",
+    "threshold_try_exclusive": 1000,
+    "own_restaurant_payments_eligible_count": 3,
+    "eligible_gross_try": 8139.29,
+    "own_allocated_food_cost_try": 4069.64,
+    "friend_portion_reclassified_try": 4069.65,
+    "assumption": "50% of own restaurant purchases exceeding TRY 1,000 only; unverified",
+    "recorded_outflow_unchanged": true,
+    "accommodation_added_to_academic_dataset": false
+  },
+  "sensitivity": {
+    "alternative_thresholds_try": [
+      0,
+      500,
+      1000,
+      1500,
+      2000
+    ],
+    "proxy_friend_portion_by_threshold_try": {
+      "0": 15464.65,
+      "500": 12817.14,
+      "1000": 4069.65,
+      "1500": 3562.15,
+      "2000": 3562.15
+    }
+  }
+}
